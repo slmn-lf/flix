@@ -14,8 +14,10 @@ export const TMDB_ENDPOINTS = {
 
   // Movie detail (dynamic)
   movieDetail: (movieId: number) => `/movie/${movieId}`,
+  movieCredits: (movieId: number) => `/movie/${movieId}/credits`,
   movieVideos: (movieId: number) => `/movie/${movieId}/videos`,
   movieImages: (movieId: number) => `/movie/${movieId}/images`,
+  movieRecommendations: (movieId: number) => `/movie/${movieId}/recommendations`,
 
   // Search
   searchMovies: "/search/movie",
@@ -27,8 +29,15 @@ export const TMDB_ENDPOINTS = {
   topRatedTV: "/tv/top_rated",
   onTheAirTV: "/tv/on_the_air",
   tvDetail: (tvId: number) => `/tv/${tvId}`,
+  tvCredits: (tvId: number) => `/tv/${tvId}/credits`,
+  tvVideos: (tvId: number) => `/tv/${tvId}/videos`,
+  tvRecommendations: (tvId: number) => `/tv/${tvId}/recommendations`,
   tvSeasonEpisodes: (tvId: number, seasonNumber: number) =>
     `/tv/${tvId}/season/${seasonNumber}`,
+
+  // Genre
+  genreMovieList: "/genre/movie/list",
+  genreTVList: "/genre/tv/list",
 
   // Discover
   discoverMovie: "/discover/movie",

@@ -3,6 +3,7 @@ import { useSearchParams, Link } from "react-router";
 import { searchMulti } from "@/services/searchService";
 import { getPosterUrl } from "@/utils/image";
 import CardSkeleton from "@/components/CardSkeleton";
+import Pagination from "@/components/Pagination/Pagination";
 
 interface SearchResult {
   id: number;
@@ -12,10 +13,10 @@ interface SearchResult {
 }
 
 const SearchPage = () => {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q") || "";
+  const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
   const [results, setResults] = useState<SearchResult[]>([]);
-  const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [, startTransition] = useTransition();
@@ -53,6 +54,16 @@ const SearchPage = () => {
 
   const getLinkTo = (item: SearchResult) =>
     item.media_type === "movie" ? `/movie/${item.id}` : `/series/${item.id}`;
+
+  const handlePageChange = (newPage: number) => {
+    const params = new URLSearchParams(searchParams);
+    if (newPage <= 1) {
+      params.delete("page");
+    } else {
+      params.set("page", String(newPage));
+    }
+    setSearchParams(params);
+  };
 
   return (
     <div className="pt-16 pb-4">
@@ -96,47 +107,11 @@ const SearchPage = () => {
       )}
 
       {!loading && totalPages > 1 && (
-        <div className="flex items-center justify-center gap-1 md:gap-2 px-4 sm:px-8 md:px-12 lg:px-16 py-8">
-          <button
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={page <= 1}
-            className="flex items-center gap-1 px-3 py-2 rounded-lg text-xs md:text-sm text-gray-300
-              disabled:opacity-30 disabled:cursor-not-allowed
-              enabled:hover:bg-white/10 enabled:hover:text-white transition"
-          >
-            Prev
-          </button>
-
-          {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
-            const start = Math.max(1, Math.min(page - 2, totalPages - 4));
-            const p = start + i;
-            if (p > totalPages) return null;
-            return (
-              <button
-                key={p}
-                onClick={() => setPage(p)}
-                className={`min-w-[32px] h-8 md:min-w-[36px] md:h-9 rounded-lg text-xs md:text-sm font-medium transition
-                  ${
-                    p === page
-                      ? "bg-white text-black"
-                      : "text-gray-300 hover:bg-white/10 hover:text-white"
-                  }`}
-              >
-                {p}
-              </button>
-            );
-          })}
-
-          <button
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            disabled={page >= totalPages}
-            className="flex items-center gap-1 px-3 py-2 rounded-lg text-xs md:text-sm text-gray-300
-              disabled:opacity-30 disabled:cursor-not-allowed
-              enabled:hover:bg-white/10 enabled:hover:text-white transition"
-          >
-            Next
-          </button>
-        </div>
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={handlePageChange}
+        />
       )}
     </div>
   );

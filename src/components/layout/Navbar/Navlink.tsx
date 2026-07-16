@@ -5,6 +5,7 @@ const Navlink = () => {
     { to: "/", children: "Home" },
     { to: "/movies", children: "Movies" },
     { to: "/series", children: "Shows" },
+    { to: "/genres", children: "Genres" },
   ];
   return (
     <div>

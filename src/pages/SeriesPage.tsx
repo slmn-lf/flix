@@ -1,4 +1,5 @@
 import { useEffect, useState, useTransition } from "react";
+import { useSearchParams } from "react-router";
 import { getPopularTVShows } from "@/services/tvService";
 import type { TV } from "@/types/tv";
 import CardSkeleton from "@/components/CardSkeleton";
@@ -6,13 +7,15 @@ import MediaGrid from "@/components/MovieGrid/MovieGrid";
 import Pagination from "@/components/Pagination/Pagination";
 
 const SeriesPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
   const [tvShows, setTvShows] = useState<TV[]>([]);
-  const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [, startTransition] = useTransition();
 
   useEffect(() => {
+    setLoading(true);
     getPopularTVShows(page)
       .then((res) => {
         startTransition(() => {
@@ -22,6 +25,14 @@ const SeriesPage = () => {
         });
       });
   }, [page, startTransition]);
+
+  const handlePageChange = (newPage: number) => {
+    if (newPage <= 1) {
+      setSearchParams({});
+    } else {
+      setSearchParams({ page: String(newPage) });
+    }
+  };
 
   return (
     <div className="pt-16 pb-4">
@@ -44,7 +55,7 @@ const SeriesPage = () => {
           <Pagination
             currentPage={page}
             totalPages={totalPages}
-            onPageChange={setPage}
+            onPageChange={handlePageChange}
           />
         </>
       )}

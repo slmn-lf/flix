@@ -4,12 +4,25 @@
  */
 
 // Domain types
-export type { Movie } from "./movie";
+export type { Movie, MovieDetail } from "./movie";
 export type { TV, TVDetail, Season, Episode } from "./tv";
 export type { FeaturedMovie } from "./featured";
 
 // Shared types
-export type { MediaBase, PaginatedResponse } from "./common";
+export type {
+  MediaBase,
+  PaginatedResponse,
+  Genre,
+  ProductionCompany,
+  ProductionCountry,
+  SpokenLanguage,
+  Network,
+  Creator,
+  CastMember,
+  CrewMember,
+  Credits,
+  Video,
+} from "./common";
 
 // Component props
 export type { MovieCard } from "./movie-card";

@@ -14,6 +14,8 @@ const SeriesPage = lazy(() => import("./pages/SeriesPage"));
 const SeriesDetailPage = lazy(() => import("./pages/SeriesDetailPage"));
 const DetailMoviePage = lazy(() => import("./pages/DetailMoviePage"));
 const SearchPage = lazy(() => import("./pages/SearchPage"));
+const GenrePage = lazy(() => import("./pages/GenrePage"));
+const GenresPage = lazy(() => import("./pages/GenresPage"));
 
 const PageLoader = () => (
   <div className="flex items-center justify-center h-screen">
@@ -40,6 +42,8 @@ function App() {
               <Route path="/search" element={<SearchPage />} />
               <Route path="/latest" element={<LatestPage />} />
               <Route path="/list" element={<ListPage />} />
+              <Route path="/genres" element={<GenresPage />} />
+              <Route path="/genre/:mediaType/:genreId" element={<GenrePage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>

@@ -1,4 +1,4 @@
-import type { MediaBase } from "./common";
+import type { MediaBase, Genre, Network, ProductionCompany, Creator } from "./common";
 
 export interface TV extends MediaBase {
   name: string;
@@ -29,10 +29,18 @@ export interface Episode {
 }
 
 export interface TVDetail extends TV {
+  genres: Genre[];
+  networks: Network[];
+  production_companies: ProductionCompany[];
+  created_by: Creator[];
   seasons: Season[];
   number_of_seasons: number;
   number_of_episodes: number;
   status: string;
   tagline: string;
   type: string;
+  in_production: boolean;
+  languages: string[];
+  origin_country: string[];
+  last_air_date: string;
 }
