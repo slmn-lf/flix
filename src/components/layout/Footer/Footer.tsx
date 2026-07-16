@@ -62,10 +62,14 @@ export default function Footer() {
             <h3 className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-4">
               Pengembang
             </h3>
-            <p className="text-sm text-neutral-400 leading-relaxed mb-3">
-              Web ini masih dalam pengembangan oleh <br />
-              <span className="text-white font-medium">___slmn.lf</span>
-            </p>
+            <Link to={"https://www.instagram.com/___slmn/"}>
+              {" "}
+              <p className="text-sm text-neutral-400 leading-relaxed mb-3">
+                Web ini masih dalam pengembangan oleh <br />
+                <span className="text-white font-medium">___slmn.lf</span>
+              </p>
+            </Link>
+
             <p className="text-xs text-neutral-500">
               &copy; {new Date().getFullYear()} Netflix Clone. All rights
               reserved.
