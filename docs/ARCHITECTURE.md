@@ -1,6 +1,6 @@
 # 🏗️ Flix Architecture & Type System
 
-**Last Updated:** 22 Januari 2026
+**Last Updated:** 19 Juli 2026
 
 ---
 
@@ -402,18 +402,18 @@ const Component = () => {
 };
 ```
 
-### Adding a New Component
+### Adding a New Component (Container Pattern)
+
+Extracted components follow the **container pattern** — pages handle all state & data fetching; components only render.
 
 ```typescript
 // 1. Create in src/components/YourComponent.tsx
-import type { YourFeature } from "@/types";
-
 interface YourComponentProps {
   data: YourFeature;
   onAction?: () => void;
 }
 
-export const YourComponent = ({ data, onAction }: YourComponentProps) => {
+export default function YourComponent({ data, onAction }: YourComponentProps) {
   return (
     <div>
       <h1>{data.name}</h1>
@@ -421,16 +421,35 @@ export const YourComponent = ({ data, onAction }: YourComponentProps) => {
       {onAction && <button onClick={onAction}>Action</button>}
     </div>
   );
-};
+}
 
-// 2. Use in page
-import { YourComponent } from "@/components/YourComponent";
-import type { YourFeature } from "@/types";
+// 2. Use in page (container keeps state, passes props down)
+import { useState, useEffect } from "react";
+import YourComponent from "@/components/YourComponent";
+import { fetchData } from "@/services/yourService";
 
 export const YourPage = () => {
-  const feature: YourFeature = { id: 1, name: "...", description: "..." };
-  return <YourComponent data={feature} />;
+  const [data, setData] = useState<YourFeature | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchData().then(setData).finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <Skeleton />;
+  if (!data) return <ErrorState />;
+
+  return <YourComponent data={data} />;
 };
+```
+
+**Phase 4 convention:** When a shared component needs different field names per media type (e.g., Movie uses `title`, TV uses `name`), the container performs the mapping before passing props:
+
+```typescript
+// Container maps TV's `name` → `title` for shared RecommendationItem
+<RecommendationsRow
+  items={recommendations.map((r) => ({ id: r.id, title: r.name, poster_path: r.poster_path }))}
+/>
 ```
 
 ---
@@ -445,18 +464,44 @@ export const YourPage = () => {
 - ✅ `src/types/hooks.ts` - UseFetchState generic type
 - ✅ `src/types/index.ts` - Barrel export for all types
 
+### Files Created — Phase 4 (Component Extraction)
+
+- ✅ `src/components/VideoPlayer.tsx` - iframe player wrapper
+- ✅ `src/components/ServerSelector.tsx` - server dropdown selector
+- ✅ `src/components/ShareButton.tsx` - share button + "Link copied!" tooltip
+- ✅ `src/components/CastList.tsx` - horizontal scroll cast section
+- ✅ `src/components/TrailerSection.tsx` - trailer toggle + YouTube iframe
+- ✅ `src/components/RecommendationsRow.tsx` - auto-scroll recommendations row
+- ✅ `src/components/SeasonSelector.tsx` - season dropdown (series only)
+- ✅ `src/components/EpisodeGrid.tsx` - episode grid selector (series only)
+- ✅ `src/components/MovieInfo.tsx` - poster + metadata + overview (movie)
+- ✅ `src/components/TVInfo.tsx` - poster + metadata + overview (TV)
+
 ### Files Updated
 
 - ✅ `src/api/tmdbClient.ts` - Imports from api/types.ts
 - ✅ `src/features/Featured/services/featuredService.ts` - Proper type imports
 - ✅ `src/hooks/useFetch.ts` - Imports from types/hooks.ts
 - ✅ `src/utils/image.ts` - Imports from types/image.ts
+- ✅ `src/pages/HomePage.tsx` - Fixed duplicate key, added AbortController + loading skeleton, removed N+1 logo fetch
+- ✅ `src/pages/DetailMoviePage.tsx` - 368→182 baris (10 components extracted)
+- ✅ `src/pages/SeriesDetailPage.tsx` - 513→276 baris (10 components extracted)
+
+### Architecture Refinements — Phase 4
+
+- ✅ **Container/Component split** — Detail pages handle state & data fetching; child components only render
+- ✅ **Series `name` → `title` mapping** — Mapping done in container before passing to shared components
+- ✅ **AbortController pattern** — HomePage uses AbortController to cancel stale fetches on StrictMode remount
+- ✅ **Collect-then-render** — HomePage collects all 7 fetch results before single `setRows`, eliminating duplicate keys
+- ✅ **Loading skeleton** — Per-row skeleton during fetch with `animate-pulse`
+- ✅ **N+1 eliminated** — `fetchPopularRowWithLogos` replaced with simple `fetchPopularMovies` (21 calls → 1 call)
 
 ### Architecture Complete
 
 - ✅ Type centralization
 - ✅ API layer separation
 - ✅ Service layer abstraction
+- ✅ Container/presenter component pattern
 - ✅ Clear data flow
 - ✅ Consistent import patterns
 - ✅ Ready for scaling

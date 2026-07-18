@@ -1,5 +1,6 @@
 import { tmdbClient } from "@/api/tmdbClient";
 import { TMDB_ENDPOINTS } from "@/api/endpoints";
+import { MAX_TOTAL_PAGES } from "@/constants";
 import type { PaginatedResponse, Genre } from "@/types/common";
 import type { Movie } from "@/types/movie";
 import type { TV } from "@/types/tv";
@@ -66,7 +67,7 @@ export const getMoviesByGenre = async (
       vote_average: m.vote_average,
       popularity: m.popularity,
     })),
-    totalPages: data.total_pages > 500 ? 500 : data.total_pages,
+    totalPages: Math.min(data.total_pages, MAX_TOTAL_PAGES),
   };
 };
 
@@ -91,6 +92,6 @@ export const getTVByGenre = async (
       vote_average: s.vote_average,
       popularity: s.popularity,
     })),
-    totalPages: data.total_pages > 500 ? 500 : data.total_pages,
+    totalPages: Math.min(data.total_pages, MAX_TOTAL_PAGES),
   };
 };

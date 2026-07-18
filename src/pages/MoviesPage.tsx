@@ -9,6 +9,7 @@ import MediaGrid from "@/components/MovieGrid/MovieGrid";
 import Pagination from "@/components/Pagination/Pagination";
 import HeroSlider from "@/features/Featured/hero/HeroSlider";
 import useSEO from "@/hooks/useSEO";
+import { MAX_TOTAL_PAGES } from "@/constants";
 
 const MoviesPage = () => {
   useSEO({
@@ -30,7 +31,7 @@ const MoviesPage = () => {
         setSliderItems(slider);
         startTransition(() => {
           setMovies(res.movies);
-          setTotalPages(res.totalPages > 500 ? 500 : res.totalPages);
+          setTotalPages(Math.min(res.totalPages, MAX_TOTAL_PAGES));
           setLoading(false);
         });
       },

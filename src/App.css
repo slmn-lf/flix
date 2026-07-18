@@ -4,6 +4,18 @@
   --color-background: #141414;
   --color-primary: #e50914;
   --animate-slide-up: slide-up 0.3s ease-out;
+  --animate-search-in: search-in 300ms ease-out forwards;
+}
+
+@keyframes search-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes slide-up {

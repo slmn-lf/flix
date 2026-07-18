@@ -1,12 +1,7 @@
 import { Link } from "react-router";
+import { navItems } from "../navItems";
 
 const Navlink = () => {
-  const navItems = [
-    { to: "/", children: "Home" },
-    { to: "/movies", children: "Movies" },
-    { to: "/series", children: "Series" },
-    { to: "/genres", children: "Genres" },
-  ];
   return (
     <div>
       {navItems.map((item) => (
@@ -19,7 +14,7 @@ const Navlink = () => {
                    hover:text-white
                    "
         >
-          {item.children}
+          {item.label}
         </Link>
       ))}
     </div>

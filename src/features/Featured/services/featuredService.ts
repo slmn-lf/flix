@@ -179,6 +179,9 @@ export const fetchPopularRowWithLogos = async (): Promise<MovieCardData[]> => {
   );
 };
 
+export const fetchPopularMovies = (): Promise<MovieCardData[]> =>
+  fetchRowFromEndpoint(TMDB_ENDPOINTS.popularMovies);
+
 interface TMDBItem {
   id: number;
   title?: string;

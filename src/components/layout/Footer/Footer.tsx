@@ -1,12 +1,6 @@
 import { Github, Instagram, Linkedin } from "lucide-react";
 import { Link } from "react-router";
-
-const navigation = [
-  { label: "Home", to: "/" },
-  { label: "Movies", to: "/movies" },
-  { label: "Shows", to: "/series" },
-  { label: "Genres", to: "/genres" },
-];
+import { navItems } from "../navItems";
 
 export default function Footer() {
   return (
@@ -18,7 +12,7 @@ export default function Footer() {
               Navigation
             </h3>
             <ul className="flex flex-wrap gap-x-4 gap-y-2 sm:flex-col sm:gap-y-2">
-              {navigation.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}

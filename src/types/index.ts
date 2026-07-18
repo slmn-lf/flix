@@ -24,12 +24,8 @@ export type {
   Video,
 } from "./common";
 
-// Component props
-export type { MovieCard } from "./movie-card";
 
-// Hook state
-export type { UseFetchState } from "./hooks";
 
 // Utility types
-export type { ImageSize, ImageType } from "./image";
+export type { ImageType } from "./image";
 export { IMAGE_SIZES } from "./image";

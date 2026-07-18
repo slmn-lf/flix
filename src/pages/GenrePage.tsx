@@ -23,6 +23,7 @@ const GenrePage = () => {
 
   const isMovie = mediaType === "movie";
   const id = parseInt(genreId || "", 10);
+  const isInvalid = !mediaType || !id;
 
   useSEO({
     title: genreName ? `${genreName} ${isMovie ? "Film" : "Series"}` : "Genre",
@@ -32,17 +33,13 @@ const GenrePage = () => {
   });
 
   useEffect(() => {
-    if (!mediaType || !id) {
-      setError("Invalid genre page");
-      setLoading(false);
-      return;
-    }
+    if (isInvalid) return;
 
-    setLoading(true);
-    setError(null);
+    let cancelled = false;
 
     getGenreList(isMovie ? "movie" : "tv")
       .then((genres: Genre[]) => {
+        if (cancelled) return;
         const found = genres.find((g) => g.id === id);
         setGenreName(found?.name || `Genre ${id}`);
       })
@@ -54,6 +51,7 @@ const GenrePage = () => {
 
     fetch
       .then((res) => {
+        if (cancelled) return;
         if (isMovie) {
           const r = res as { movies: Movie[]; totalPages: number };
           setMovies(r.movies);
@@ -62,15 +60,21 @@ const GenrePage = () => {
           setTvShows(r.tvShows);
         }
         setTotalPages(res.totalPages);
-        setLoading(false);
       })
       .catch(() => {
+        if (cancelled) return;
         setError("Failed to load genre page.");
-        setLoading(false);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
       });
-  }, [mediaType, id, page, isMovie]);
+
+    return () => { cancelled = true; };
+  }, [mediaType, id, page, isMovie, isInvalid]);
 
   const handlePageChange = (newPage: number) => {
+    setLoading(true);
+    setError(null);
     if (newPage <= 1) {
       setSearchParams({});
     } else {
@@ -78,10 +82,10 @@ const GenrePage = () => {
     }
   };
 
-  if (error) {
+  if (isInvalid || error) {
     return (
       <div className="flex items-center justify-center h-screen">
-        <p className="text-red-400">{error}</p>
+        <p className="text-red-400">{isInvalid ? "Invalid genre page" : error}</p>
       </div>
     );
   }

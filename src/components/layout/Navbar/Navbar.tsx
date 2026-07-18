@@ -3,6 +3,7 @@ import Navlink from "./Navlink";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import NavbarSearch from "./NavbarSearch/NavbarSearch";
+import { navItems } from "../navItems";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -16,13 +17,6 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const navItems = [
-    { to: "/", children: "Home" },
-    { to: "/movies", children: "Movies" },
-    { to: "/series", children: "Series" },
-    { to: "/genres", children: "Genres" },
-  ];
 
   return (
     <div className="fixed border-neutral-800 w-full z-50">
@@ -64,7 +58,7 @@ const Navbar = () => {
               onClick={() => setIsMobileMenuOpen(false)}
               className="block py-2 text-sm text-neutral-400 hover:text-white transition"
             >
-              {item.children}
+              {item.label}
             </Link>
           ))}
         </div>

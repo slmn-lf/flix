@@ -5,6 +5,7 @@ import { getPosterUrl } from "@/utils/image";
 import CardSkeleton from "@/components/CardSkeleton";
 import Pagination from "@/components/Pagination/Pagination";
 import useSEO from "@/hooks/useSEO";
+import { MAX_TOTAL_PAGES } from "@/constants";
 
 interface SearchResult {
   id: number;
@@ -50,7 +51,7 @@ const SearchPage = () => {
               poster_path: r.poster_path,
             }))
           );
-          setTotalPages(res.totalPages > 500 ? 500 : res.totalPages);
+          setTotalPages(Math.min(res.totalPages, MAX_TOTAL_PAGES));
           setLoading(false);
         });
       })

@@ -3,7 +3,7 @@ import FeaturedHero from "@/features/Featured/hero/FeaturedHero";
 import type { MovieCardData } from "@/types/row";
 import MovieRow from "@/features/Featured/movie-row/MovieRow";
 import {
-  fetchPopularRowWithLogos,
+  fetchPopularMovies,
   fetchPopularTV,
   fetchKoreanDramas,
   fetchMoviesByGenre,
@@ -14,6 +14,7 @@ import useSEO from "@/hooks/useSEO";
 
 type RowState = {
   title: string;
+  status: "loading" | "loaded" | "error";
   items: MovieCardData[];
   linkTo?: (item: MovieCardData) => string;
 };
@@ -29,7 +30,7 @@ const rowsConfig: {
     fetch: fetchPopularTV,
     linkTo: (item) => `/series/${item.id}`,
   },
-  { title: "Popular Movies", fetch: fetchPopularRowWithLogos },
+  { title: "Popular Movies", fetch: fetchPopularMovies },
   {
     title: "Korean Dramas",
     fetch: fetchKoreanDramas,
@@ -46,26 +47,55 @@ const rowsConfig: {
 
 export default function HomePage() {
   useSEO({ title: "Flix" });
-  const [rows, setRows] = useState<RowState[]>([]);
+  const [rows, setRows] = useState<RowState[]>(
+    rowsConfig.map(({ title, linkTo }) => ({
+      title,
+      status: "loading",
+      items: [],
+      linkTo,
+    })),
+  );
 
   useEffect(() => {
+    const ac = new AbortController();
+
     Promise.allSettled(
-      rowsConfig.map(({ title, fetch, linkTo }) =>
-        fetch().then((items) =>
-          setRows((prev) => [...prev, { title, items, linkTo }]),
-        ),
-      ),
-    );
+      rowsConfig.map(async ({ fetch }) => fetch()),
+    ).then((results) => {
+      if (ac.signal.aborted) return;
+      setRows(
+        results.map((r, i) => {
+          const { title, linkTo } = rowsConfig[i];
+          if (r.status === "fulfilled") {
+            return { title, items: r.value, status: "loaded", linkTo };
+          }
+          return { title, items: [], status: "error", linkTo };
+        }),
+      );
+    });
+
+    return () => ac.abort();
   }, []);
 
   return (
     <div>
       <FeaturedHero />
-      {rows.map((row) => (
-        <div key={row.title}>
-          <MovieRow title={row.title} items={row.items} linkTo={row.linkTo} />
-        </div>
-      ))}
+      {rows.map((row) =>
+        row.status === "loaded" ? (
+          <div key={row.title}>
+            <MovieRow title={row.title} items={row.items} linkTo={row.linkTo} />
+          </div>
+        ) : row.status === "loading" ? (
+          <section key={row.title} className="animate-pulse px-4 sm:px-8 md:px-12 lg:px-16 pt-3">
+            <div className="h-6 w-48 bg-white/10 rounded mb-3" />
+            <div className="flex gap-2">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="aspect-[2/3] w-1/3 sm:w-1/4 md:w-1/5 lg:w-1/6 shrink-0 bg-white/10 rounded" />
+              ))}
+            </div>
+          </section>
+        ) : null,
+      )}
     </div>
   );
 }

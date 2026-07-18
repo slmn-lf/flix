@@ -1,27 +1,9 @@
 import { ENV } from "@/config/env";
 import type { RequestOptions } from "./types";
+import { dedupe, setCache } from "@/utils/cache";
 
-/**
- * Core HTTP client untuk TMDB API
- * Tidak tahu movie, tv, atau UI
- */
-export const tmdbClient = async <T>(
-  endpoint: string,
-  options: RequestOptions = {},
-): Promise<T> => {
-  const { method = "GET", params } = options;
-
-  const url = new URL(`${ENV.TMDB_BASE_URL}${endpoint}`);
-
-  // Tambahkan query params jika ada
-  if (params) {
-    Object.entries(params).forEach(([key, value]) => {
-      url.searchParams.append(key, String(value));
-    });
-  }
-
-  const response = await fetch(url.toString(), {
-    method,
+async function doFetch<T>(url: string): Promise<T> {
+  const response = await fetch(url, {
     headers: {
       Authorization: `Bearer ${ENV.TMDB_ACCESS_TOKEN}`,
       "Content-Type": "application/json",
@@ -34,4 +16,25 @@ export const tmdbClient = async <T>(
   }
 
   return response.json();
+}
+
+export const tmdbClient = async <T>(
+  endpoint: string,
+  options: RequestOptions = {},
+): Promise<T> => {
+  const { params } = options;
+
+  const url = new URL(`${ENV.TMDB_BASE_URL}${endpoint}`);
+
+  if (params) {
+    Object.entries(params).forEach(([key, value]) => {
+      url.searchParams.append(key, String(value));
+    });
+  }
+
+  return dedupe(endpoint, async () => {
+    const data = await doFetch<T>(url.toString());
+    setCache(endpoint, data, params);
+    return data;
+  }, params);
 };

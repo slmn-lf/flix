@@ -1,5 +1,5 @@
 import { ENV } from "@/config/env";
-import type { ImageSize, ImageType } from "@/types/image";
+import type { ImageType } from "@/types/image";
 import { IMAGE_SIZES } from "@/types/image";
 
 const PLACEHOLDER_IMAGES: Record<ImageType, string> = {
@@ -34,24 +34,4 @@ export const getBackdropUrl = (
   return getImageUrl(path, size, "backdrop");
 };
 
-export const getImageUrlByType = (
-  path: string | null,
-  type: ImageType = "backdrop",
-  size?: ImageSize,
-): string => {
-  const defaultSizes: Record<ImageType, ImageSize> = {
-    poster: "medium",
-    backdrop: "large",
-    profile: "medium",
-  };
 
-  return getImageUrl(path, size || defaultSizes[type]);
-};
-
-export const isValidImagePath = (path: string | null): path is string => {
-  return path !== null && path !== undefined && path.trim() !== "";
-};
-
-export const getImagePlaceholder = (type: ImageType = "backdrop"): string => {
-  return PLACEHOLDER_IMAGES[type];
-};
