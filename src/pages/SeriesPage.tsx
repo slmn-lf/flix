@@ -5,8 +5,10 @@ import type { TV } from "@/types/tv";
 import CardSkeleton from "@/components/CardSkeleton";
 import MediaGrid from "@/components/MovieGrid/MovieGrid";
 import Pagination from "@/components/Pagination/Pagination";
+import useSEO from "@/hooks/useSEO";
 
 const SeriesPage = () => {
+  useSEO({ title: "Series", description: "Koleksi series dan TV show populer subtitle Indonesia. Nonton series gratis streaming update setiap hari." });
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
   const [tvShows, setTvShows] = useState<TV[]>([]);

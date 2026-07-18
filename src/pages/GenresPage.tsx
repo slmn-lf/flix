@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getGenreList } from "@/services/genreService";
 import type { Genre } from "@/types/common";
+import useSEO from "@/hooks/useSEO";
 
 const GenresPage = () => {
+  useSEO({ title: "Genre", description: "Jelajahi film dan series berdasarkan genre. Dari action, horror, comedy, hingga drama semua ada." });
   const [movieGenres, setMovieGenres] = useState<Genre[]>([]);
   const [tvGenres, setTvGenres] = useState<Genre[]>([]);
   const [loading, setLoading] = useState(true);

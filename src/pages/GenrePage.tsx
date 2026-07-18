@@ -7,6 +7,7 @@ import type { TV } from "@/types/tv";
 import CardSkeleton from "@/components/CardSkeleton";
 import MediaGrid from "@/components/MovieGrid/MovieGrid";
 import Pagination from "@/components/Pagination/Pagination";
+import useSEO from "@/hooks/useSEO";
 
 const GenrePage = () => {
   const { mediaType, genreId } = useParams<{ mediaType: string; genreId: string }>();
@@ -22,6 +23,13 @@ const GenrePage = () => {
 
   const isMovie = mediaType === "movie";
   const id = parseInt(genreId || "", 10);
+
+  useSEO({
+    title: genreName ? `${genreName} ${isMovie ? "Film" : "Series"}` : "Genre",
+    description: genreName
+      ? `Nonton ${isMovie ? "film" : "series"} ${genreName} subtitle Indonesia gratis.`
+      : "Jelajahi film dan series berdasarkan genre.",
+  });
 
   useEffect(() => {
     if (!mediaType || !id) {

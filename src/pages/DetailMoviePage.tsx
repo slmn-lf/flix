@@ -13,6 +13,7 @@ import { getPosterUrl } from "@/utils/image";
 import { formatCurrency, formatRuntime } from "@/utils/formatter";
 import { Share2 } from "lucide-react";
 import { usePopupDetector } from "@/hooks/usePopupDetector";
+import useSEO from "@/hooks/useSEO";
 import AdBlockerBadge from "@/components/AdBlockerBadge";
 import CookieConsent from "@/components/CookieConsent";
 
@@ -32,6 +33,14 @@ const DetailMoviePage = () => {
   const [movie, setMovie] = useState<MovieDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useSEO({
+    title: movie ? movie.title : "Loading...",
+    description: movie?.overview?.slice(0, 160) || "Nonton film subtitle Indonesia gratis.",
+    image: movie?.poster_path ? getPosterUrl(movie.poster_path) : undefined,
+    url: movieId ? `https://flix-chillbro.vercel.app/movie/${movieId}` : undefined,
+    type: "video.movie",
+  });
   const [activeServer, setActiveServer] = useState<VideoServer>("vidlink");
   const [credits, setCredits] = useState<Credits | null>(null);
   const [recommendations, setRecommendations] = useState<Movie[]>([]);

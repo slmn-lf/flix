@@ -5,8 +5,10 @@ import type { Movie } from "@/types/movie";
 import CardSkeleton from "@/components/CardSkeleton";
 import MediaGrid from "@/components/MovieGrid/MovieGrid";
 import Pagination from "@/components/Pagination/Pagination";
+import useSEO from "@/hooks/useSEO";
 
 const MoviesPage = () => {
+  useSEO({ title: "Film", description: "Koleksi film populer subtitle Indonesia. Nonton movie gratis streaming update setiap hari." });
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
   const [movies, setMovies] = useState<Movie[]>([]);

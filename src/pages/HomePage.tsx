@@ -8,6 +8,7 @@ import {
   fetchKoreanDramas,
   fetchMoviesByGenre,
 } from "@/features/Featured/services/featuredService";
+import useSEO from "@/hooks/useSEO";
 
 type RowState = { title: string; items: MovieCardData[]; linkTo?: (item: MovieCardData) => string };
 
@@ -20,6 +21,7 @@ const rowsConfig: { title: string; fetch: () => Promise<MovieCardData[]>; linkTo
 ];
 
 export default function HomePage() {
+  useSEO({ title: "Flix" });
   const [rows, setRows] = useState<RowState[]>([]);
 
   useEffect(() => {

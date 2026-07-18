@@ -11,6 +11,7 @@ import type { TVDetail, Episode } from "@/types/tv";
 import type { TV } from "@/types/tv";
 import type { Credits, Video } from "@/types/common";
 import { usePopupDetector } from "@/hooks/usePopupDetector";
+import useSEO from "@/hooks/useSEO";
 import AdBlockerBadge from "@/components/AdBlockerBadge";
 import CookieConsent from "@/components/CookieConsent";
 import { getBackdropUrl, getPosterUrl } from "@/utils/image";
@@ -26,6 +27,14 @@ const SeriesDetailPage = () => {
   const [episodes, setEpisodes] = useState<Episode[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useSEO({
+    title: tv ? tv.name : "Loading...",
+    description: tv?.overview?.slice(0, 160) || "Nonton series subtitle Indonesia gratis.",
+    image: tv?.poster_path ? getPosterUrl(tv.poster_path) : undefined,
+    url: seriesId ? `https://flix-chillbro.vercel.app/series/${seriesId}` : undefined,
+    type: "video.tv_show",
+  });
   const [activeServer, setActiveServer] = useState<VideoServer>("vidlink");
   const [selectedSeason, setSelectedSeason] = useState(1);
   const [selectedEpisode, setSelectedEpisode] = useState(1);

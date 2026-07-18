@@ -4,6 +4,7 @@ import { searchMulti } from "@/services/searchService";
 import { getPosterUrl } from "@/utils/image";
 import CardSkeleton from "@/components/CardSkeleton";
 import Pagination from "@/components/Pagination/Pagination";
+import useSEO from "@/hooks/useSEO";
 
 interface SearchResult {
   id: number;
@@ -16,6 +17,12 @@ const SearchPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q") || "";
   const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
+  useSEO({
+    title: query ? `Cari: ${query}` : "Cari",
+    description: query
+      ? `Hasil pencarian untuk "${query}" - Film dan series subtitle Indonesia`
+      : "Cari film dan series favorit kamu. Nonton streaming gratis subtitle Indonesia.",
+  });
   const [results, setResults] = useState<SearchResult[]>([]);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
