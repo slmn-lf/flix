@@ -36,5 +36,6 @@ out/
 # OS
 Thumbs.db
 
-# Planning docs
+# Planning docs (excluding ARCHITECTURE.md)
 docs/*
+!docs/ARCHITECTURE.md
