@@ -1,3 +1,4 @@
+import { Github, Instagram, Linkedin } from "lucide-react";
 import { Link } from "react-router";
 
 const navigation = [
@@ -9,9 +10,9 @@ const navigation = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-neutral-800 bg-neutral-950">
+    <footer className="border-t border-neutral-800 bg-neutral-950 mt-4">
       <div className="mx-auto max-w-7xl px-4 sm:px-8 md:px-12 py-8 sm:py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
           <div>
             <h3 className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-4">
               Navigation
@@ -31,19 +32,50 @@ export default function Footer() {
           </div>
           <div>
             <h3 className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-4">
-              Pengembang
+              Connect with Me
             </h3>
-            <p className="text-sm text-neutral-400 leading-relaxed mb-3">
-              Website ini masih dalam pengembangan oleh <br />
+            <div className="flex items-center gap-3">
               <a
                 href="https://www.instagram.com/___slmn/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white font-medium hover:underline"
+                className="text-neutral-400 hover:text-white transition"
+                aria-label="Instagram"
               >
-                ___slmn.lf
+                <Instagram size={20} />
               </a>
-            </p>
+              <a
+                href="https://www.linkedin.com/in/slmn-lfrs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-neutral-400 hover:text-white transition"
+                aria-label="LinkedIn"
+              >
+                <Linkedin size={20} />
+              </a>
+              <a
+                href="https://github.com/slmn-lf/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-neutral-400 hover:text-white transition"
+                aria-label="GitHub"
+              >
+                <Github size={20} />
+              </a>
+            </div>
+          </div>
+          <div>
+            <h3 className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-3">
+              This website is still under development.
+            </h3>
+            <h1 className="text-xs text-neutral-500 leading-relaxed font-normal">
+              <span className="text-neutral-400 font-medium">NOTE :</span>{" "}
+              Gunakan Extension Ads Blocker atau Browser yang mempunyai ads
+              blocker untuk mengurangi iklan dari pihak ketiga <br />{" "}
+              <span className="text-neutral-400 font-medium">
+                seperti Brave.
+              </span>{" "}
+            </h1>
           </div>
         </div>
       </div>
