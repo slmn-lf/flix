@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from "react";
+import { preload } from "react-dom";
 import { mockFeatured } from "./mockFeatured";
 import { HeroContent } from "./HeroContent";
 import { HeroMedia } from "./HeroMedia";
 import HeroGradient from "./HeroGradient";
 import HeroSkeleton from "@/components/HeroSkeleton";
-import { getBackdropUrl } from "@/utils/image";
+import { getBackdropUrl, getBackdropDirectUrl } from "@/utils/image";
 import { fetchFeaturedMovie } from "../services/featuredService";
 import type { FeaturedMovie } from "@/types";
 
@@ -28,6 +29,11 @@ export default function FeaturedHero() {
   };
 
   const showTrailerMode = !splash && mode === "trailer";
+
+  const backdropDirectUrl = featured?.backdrop_path
+    ? getBackdropDirectUrl(featured.backdrop_path)
+    : null;
+  if (backdropDirectUrl) preload(backdropDirectUrl, { as: "image" });
 
   useEffect(() => {
     const loadFeatured = async () => {
@@ -94,7 +100,7 @@ export default function FeaturedHero() {
     <section className="relative w-full overflow-hidden bg-black aspect-video md:h-[85vh]">
       <HeroMedia
         ref={iframeRef}
-        backdropUrl={getBackdropUrl(featured.backdrop_path, "original")}
+        backdropUrl={getBackdropUrl(featured.backdrop_path)}
         trailerUrl={featured.trailerUrl}
         mode={mode}
         onTrailerEnd={() => setMode("banner")}
@@ -106,8 +112,9 @@ export default function FeaturedHero() {
         className={`absolute inset-0 z-30 transition-opacity duration-700 ${splash ? "opacity-100" : "opacity-0 pointer-events-none"}`}
       >
         <img
-          src={getBackdropUrl(featured.backdrop_path, "original")}
+          src={backdropDirectUrl ?? ""}
           alt=""
+          fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <HeroGradient />

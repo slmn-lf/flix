@@ -28,11 +28,21 @@ const MovieRow = ({
     const el = rowRef.current;
     if (!el) return;
     updateScrollState();
-    el.addEventListener("scroll", updateScrollState);
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          updateScrollState();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+    el.addEventListener("scroll", onScroll);
     const observer = new ResizeObserver(updateScrollState);
     observer.observe(el);
     return () => {
-      el.removeEventListener("scroll", updateScrollState);
+      el.removeEventListener("scroll", onScroll);
       observer.disconnect();
     };
   }, [items, updateScrollState]);

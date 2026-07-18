@@ -5,6 +5,7 @@ import { fetchSeriesHeroSlider } from "@/features/Featured/services/featuredServ
 import type { TV } from "@/types/tv";
 import type { HeroSliderItem } from "@/types/featured";
 import CardSkeleton from "@/components/CardSkeleton";
+import HeroSkeleton from "@/components/HeroSkeleton";
 import MediaGrid from "@/components/MovieGrid/MovieGrid";
 import Pagination from "@/components/Pagination/Pagination";
 import HeroSlider from "@/features/Featured/hero/HeroSlider";
@@ -48,7 +49,7 @@ const SeriesPage = () => {
 
   return (
     <div>
-      <HeroSlider items={sliderItems} linkTo={(id) => `/series/${id}`} />
+      {sliderItems.length === 0 ? <HeroSkeleton /> : <HeroSlider items={sliderItems} linkTo={(id) => `/series/${id}`} />}
 
       <div className="pb-4">
         <h1 className="text-xl font-bold text-white px-4 sm:px-4 md:px-12 lg:px-16 mb-6">

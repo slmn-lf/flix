@@ -12,6 +12,7 @@ import type { TV } from "@/types/tv";
 import type { Credits, Video } from "@/types/common";
 import { usePopupDetector } from "@/hooks/usePopupDetector";
 import useSEO from "@/hooks/useSEO";
+import DetailSkeleton from "@/components/DetailSkeleton";
 import AdBlockerBadge from "@/components/AdBlockerBadge";
 import CookieConsent from "@/components/CookieConsent";
 import VideoPlayer from "@/components/VideoPlayer";
@@ -131,14 +132,7 @@ const SeriesDetailPage = () => {
   }, [selectedEpisode, episodes.length, selectedSeason, tv?.seasons]);
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="text-center">
-          <div className="mb-4 text-white">Loading series details...</div>
-          <div className="w-8 h-8 border-4 border-gray-800 border-t-transparent rounded-full animate-spin mx-auto"></div>
-        </div>
-      </div>
-    );
+    return <DetailSkeleton series />;
   }
 
   if (error || !tv) {

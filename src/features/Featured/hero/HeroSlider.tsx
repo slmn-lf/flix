@@ -43,7 +43,7 @@ export default function HeroSlider({ items, linkTo }: HeroSliderProps) {
       {items.map((item, index) => (
         <img
           key={item.id}
-          src={getBackdropUrl(item.backdrop_path, "original")}
+          src={getBackdropUrl(item.backdrop_path)}
           alt=""
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
             index === currentIndex ? "opacity-100" : "opacity-0"

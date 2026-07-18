@@ -14,6 +14,7 @@ import { getPosterUrl } from "@/utils/image";
 import ShareButton from "@/components/ShareButton";
 import { usePopupDetector } from "@/hooks/usePopupDetector";
 import useSEO from "@/hooks/useSEO";
+import DetailSkeleton from "@/components/DetailSkeleton";
 import AdBlockerBadge from "@/components/AdBlockerBadge";
 import CookieConsent from "@/components/CookieConsent";
 import VideoPlayer from "@/components/VideoPlayer";
@@ -89,14 +90,7 @@ const DetailMoviePage = () => {
   }, [movieId]);
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="text-center">
-          <div className="mb-4 text-white">Loading movie details...</div>
-          <div className="w-8 h-8 border-4 border-gray-800 border-t-transparent rounded-full animate-spin mx-auto" />
-        </div>
-      </div>
-    );
+    return <DetailSkeleton />;
   }
 
   if (error || !movie) {

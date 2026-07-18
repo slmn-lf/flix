@@ -86,12 +86,22 @@ export default function HomePage() {
             <MovieRow title={row.title} items={row.items} linkTo={row.linkTo} />
           </div>
         ) : row.status === "loading" ? (
-          <section key={row.title} className="animate-pulse px-4 sm:px-8 md:px-12 lg:px-16 pt-3">
-            <div className="h-6 w-48 bg-white/10 rounded mb-3" />
-            <div className="flex gap-2">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="aspect-[2/3] w-1/3 sm:w-1/4 md:w-1/5 lg:w-1/6 shrink-0 bg-white/10 rounded" />
-              ))}
+          <section key={row.title} className="animate-pulse">
+            <h2 className="px-4 sm:px-8 md:px-12 lg:px-16 mb-1 pt-3">
+              <div className="h-6 w-48 bg-white/10 rounded" />
+            </h2>
+            <div className="relative group">
+              <div className="flex gap-2 px-4 sm:px-8 md:px-12 lg:px-16 pt-3 overflow-x-auto">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="w-1/3 sm:w-1/4 md:w-1/5 lg:w-1/6 shrink-0">
+                    <div className="block">
+                      <div className="aspect-[2/3]">
+                        <div className="h-full w-full bg-white/10 rounded-lg" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
         ) : null,

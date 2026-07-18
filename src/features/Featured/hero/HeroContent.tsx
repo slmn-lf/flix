@@ -31,7 +31,9 @@ export function HeroContent({
           <img
             src={logoUrl}
             alt={title}
-            className="mb-2 md:mb-6 w-16 md:w-64"
+            width={256}
+            height={144}
+            className="mb-2 md:mb-6 w-16 md:w-64 h-auto"
           />
         ) : (
           <h1 className="mb-2 md:mb-4 text-xl md:text-5xl font-bold">

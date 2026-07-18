@@ -154,7 +154,7 @@ export const fetchPopularRow = async (): Promise<MovieCardData[]> => {
   return res.results.map((movie) => ({
     id: movie.id,
     title: movie.title,
-    posterUrl: getImageUrl(movie.poster_path, "original", "poster"),
+    posterUrl: getImageUrl(movie.poster_path, "medium", "poster"),
     logoUrl: "",
   }));
 };
@@ -204,7 +204,7 @@ const fetchRowFromEndpoint = async (
   return res.results.map((item) => ({
     id: item.id,
     title: item.title || item.name || "",
-    posterUrl: getImageUrl(item.poster_path, "original", "poster"),
+    posterUrl: getImageUrl(item.poster_path, "medium", "poster"),
     logoUrl: "",
   }));
 };

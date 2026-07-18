@@ -10,12 +10,14 @@ export default function TVInfo({ tv }: TVInfoProps) {
   return (
     <div className="flex flex-col lg:flex-row gap-8 mb-8">
       {tv.poster_path && (
-        <div className="shrink-0">
-          <img
-            src={getPosterUrl(tv.poster_path, "medium")}
-            alt={tv.name}
-            className="w-36 sm:w-48 lg:w-64 rounded-lg shadow-lg"
-          />
+        <div className="shrink-0 w-36 sm:w-48 lg:w-64">
+          <div className="aspect-[2/3]">
+            <img
+              src={getPosterUrl(tv.poster_path, "medium")}
+              alt={tv.name}
+              className="w-full h-full object-cover rounded-lg shadow-lg"
+            />
+          </div>
         </div>
       )}
 
