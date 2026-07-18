@@ -20,7 +20,7 @@ const Navbar = () => {
   const navItems = [
     { to: "/", children: "Home" },
     { to: "/movies", children: "Movies" },
-    { to: "/series", children: "Shows" },
+    { to: "/series", children: "Series" },
     { to: "/genres", children: "Genres" },
   ];
 

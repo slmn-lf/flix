@@ -2,7 +2,7 @@ import { tmdbClient } from "@/api/tmdbClient";
 import { TMDB_ENDPOINTS } from "@/api/endpoints";
 import { getImageUrl } from "@/utils/image";
 import type { VideoResponse, ImageResponse } from "@/api/types";
-import type { FeaturedMovie } from "@/types/featured";
+import type { FeaturedMovie, HeroSliderItem } from "@/types/featured";
 import type { Movie } from "@/types/movie";
 import type { PaginatedResponse } from "@/types/common";
 import type { MovieCardData } from "@/types/row";
@@ -217,6 +217,41 @@ export const fetchTrendingTV = (): Promise<MovieCardData[]> =>
 
 export const fetchKoreanDramas = (): Promise<MovieCardData[]> =>
   fetchRowFromEndpoint(TMDB_ENDPOINTS.discoverTV, { with_origin_country: "KR" });
+
+export const fetchIndonesianMovies = (): Promise<MovieCardData[]> =>
+  fetchRowFromEndpoint(TMDB_ENDPOINTS.discoverMovie, {
+    with_origin_country: "ID",
+    sort_by: "popularity.desc",
+  });
+
+export const fetchIndonesianTV = (): Promise<MovieCardData[]> =>
+  fetchRowFromEndpoint(TMDB_ENDPOINTS.discoverTV, {
+    with_origin_country: "ID",
+    sort_by: "first_air_date.desc",
+    watch_region: "ID",
+    with_watch_providers: "8|350|122|1899|489",
+  });
+
+const fetchTrendingFromEndpoint = async (
+  endpoint: string,
+  params: Record<string, string | number> = {},
+): Promise<HeroSliderItem[]> => {
+  const res = await tmdbClient<PaginatedResponse<TMDBItem>>(endpoint, {
+    params: { page: 1, language: "en-US", ...params },
+  });
+  return res.results.slice(0, 10).map((item) => ({
+    id: item.id,
+    title: item.title || item.name || "",
+    overview: item.overview,
+    backdrop_path: item.backdrop_path,
+  }));
+};
+
+export const fetchMovieHeroSlider = (): Promise<HeroSliderItem[]> =>
+  fetchTrendingFromEndpoint(TMDB_ENDPOINTS.trendingMoviesWeek);
+
+export const fetchSeriesHeroSlider = (): Promise<HeroSliderItem[]> =>
+  fetchTrendingFromEndpoint(TMDB_ENDPOINTS.trendingTV);
 
 export const fetchMoviesByGenre = (
   genreId: number,

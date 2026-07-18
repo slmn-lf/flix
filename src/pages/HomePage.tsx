@@ -7,6 +7,8 @@ import {
   fetchPopularTV,
   fetchKoreanDramas,
   fetchMoviesByGenre,
+  fetchIndonesianMovies,
+  fetchIndonesianTV,
 } from "@/features/Featured/services/featuredService";
 import useSEO from "@/hooks/useSEO";
 
@@ -18,6 +20,8 @@ const rowsConfig: { title: string; fetch: () => Promise<MovieCardData[]>; linkTo
   { title: "Korean Dramas", fetch: fetchKoreanDramas, linkTo: (item) => `/series/${item.id}` },
   { title: "Action Movies", fetch: () => fetchMoviesByGenre(28) },
   { title: "Horror Movies", fetch: () => fetchMoviesByGenre(27) },
+  { title: "Movie Indonesia", fetch: fetchIndonesianMovies },
+  { title: "Series Indonesia", fetch: fetchIndonesianTV, linkTo: (item) => `/series/${item.id}` },
 ];
 
 export default function HomePage() {

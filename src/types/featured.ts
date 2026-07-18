@@ -13,3 +13,10 @@ export interface FeaturedMovie {
   trailerUrl: string | null;
   trailerKey: string | null;
 }
+
+export interface HeroSliderItem {
+  id: number;
+  title: string;
+  overview: string;
+  backdrop_path: string | null;
+}

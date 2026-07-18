@@ -15,7 +15,7 @@ const MovieRowControls = ({ side, onClick, show }: Props) => {
       className={`
         absolute top-1/2 -translate-y-1/2 z-20
         ${side === "left" ? "left-4" : "right-4"}
-        h-13 w-13 text-white bg-black/40 rounded-lg
+        h-13 w-13 text-white/60 rounded-lg
         flex items-center justify-center
         opacity-0 group-hover:opacity-100 transition-opacity duration-300
         ${show ? "md:flex" : "md:hidden"}
