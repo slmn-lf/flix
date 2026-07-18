@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Route, Routes, useLocation } from "react-router";
 import "./App.css";
 import Navbar from "./components/layout/Navbar/Navbar";
+import Footer from "./components/layout/Footer/Footer";
 import ErrorBoundary from "./components/ErrorBoundary";
 import MainLayout from "./layouts/MainLayout";
 import HomePage from "./pages/HomePage";
@@ -26,10 +27,14 @@ const PageLoader = () => (
 function App() {
   const location = useLocation();
   const isDetailPage = /^\/(movie|series)\/\d+$/.test(location.pathname);
+  const isKnownRoute =
+    isDetailPage ||
+    ["/", "/movies", "/series", "/search", "/latest", "/list", "/genres"].includes(location.pathname) ||
+    /^\/genre\/(movie|tv)\/\d+$/.test(location.pathname);
 
   return (
     <>
-      {!isDetailPage && <Navbar />}
+      {isKnownRoute && !isDetailPage && <Navbar />}
       <MainLayout>
         <ErrorBoundary>
           <Suspense fallback={<PageLoader />}>
@@ -49,6 +54,7 @@ function App() {
           </Suspense>
         </ErrorBoundary>
       </MainLayout>
+      {isKnownRoute && !isDetailPage && <Footer />}
     </>
   );
 }
