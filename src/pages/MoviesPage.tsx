@@ -50,7 +50,7 @@ const MoviesPage = () => {
       <HeroSlider items={sliderItems} linkTo={(id) => `/movie/${id}`} />
 
       <div className="pb-4">
-        <h1 className="text-3xl font-bold text-white px-4 sm:px-8 md:px-12 lg:px-16 mb-6">
+        <h1 className="text-xl font-bold text-white px-4 sm:px-4 md:px-12 lg:px-16 mb-6">
           Movies
         </h1>
 

@@ -5,7 +5,11 @@ import type { Genre } from "@/types/common";
 import useSEO from "@/hooks/useSEO";
 
 const GenresPage = () => {
-  useSEO({ title: "Genre", description: "Jelajahi film dan series berdasarkan genre. Dari action, horror, comedy, hingga drama semua ada." });
+  useSEO({
+    title: "Genre",
+    description:
+      "Jelajahi film dan series berdasarkan genre. Dari action, horror, comedy, hingga drama semua ada.",
+  });
   const [movieGenres, setMovieGenres] = useState<Genre[]>([]);
   const [tvGenres, setTvGenres] = useState<Genre[]>([]);
   const [loading, setLoading] = useState(true);
@@ -23,7 +27,7 @@ const GenresPage = () => {
   if (loading) {
     return (
       <div className="pt-16 pb-4">
-        <h1 className="text-3xl font-bold text-white px-4 sm:px-8 md:px-12 lg:px-16 mb-6">
+        <h1 className="text-xl font-bold text-white px-4 sm:px-6 md:px-12 lg:px-16 mb-6">
           Browse by Genre
         </h1>
         <div className="flex flex-wrap gap-3 px-4 sm:px-8 md:px-12 lg:px-16">

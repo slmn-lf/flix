@@ -12,16 +12,36 @@ import {
 } from "@/features/Featured/services/featuredService";
 import useSEO from "@/hooks/useSEO";
 
-type RowState = { title: string; items: MovieCardData[]; linkTo?: (item: MovieCardData) => string };
+type RowState = {
+  title: string;
+  items: MovieCardData[];
+  linkTo?: (item: MovieCardData) => string;
+};
 
-const rowsConfig: { title: string; fetch: () => Promise<MovieCardData[]>; linkTo?: (item: MovieCardData) => string }[] = [
+const rowsConfig: {
+  title: string;
+  fetch: () => Promise<MovieCardData[]>;
+  linkTo?: (item: MovieCardData) => string;
+}[] = [
+  { title: "Movie Indonesia", fetch: fetchIndonesianMovies },
+  {
+    title: "TV Series",
+    fetch: fetchPopularTV,
+    linkTo: (item) => `/series/${item.id}`,
+  },
   { title: "Popular Movies", fetch: fetchPopularRowWithLogos },
-  { title: "TV Series", fetch: fetchPopularTV, linkTo: (item) => `/series/${item.id}` },
-  { title: "Korean Dramas", fetch: fetchKoreanDramas, linkTo: (item) => `/series/${item.id}` },
+  {
+    title: "Korean Dramas",
+    fetch: fetchKoreanDramas,
+    linkTo: (item) => `/series/${item.id}`,
+  },
+  {
+    title: "Series Indonesia",
+    fetch: fetchIndonesianTV,
+    linkTo: (item) => `/series/${item.id}`,
+  },
   { title: "Action Movies", fetch: () => fetchMoviesByGenre(28) },
   { title: "Horror Movies", fetch: () => fetchMoviesByGenre(27) },
-  { title: "Movie Indonesia", fetch: fetchIndonesianMovies },
-  { title: "Series Indonesia", fetch: fetchIndonesianTV, linkTo: (item) => `/series/${item.id}` },
 ];
 
 export default function HomePage() {
@@ -31,7 +51,9 @@ export default function HomePage() {
   useEffect(() => {
     Promise.allSettled(
       rowsConfig.map(({ title, fetch, linkTo }) =>
-        fetch().then((items) => setRows((prev) => [...prev, { title, items, linkTo }])),
+        fetch().then((items) =>
+          setRows((prev) => [...prev, { title, items, linkTo }]),
+        ),
       ),
     );
   }, []);
