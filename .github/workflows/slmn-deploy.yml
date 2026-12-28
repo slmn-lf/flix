@@ -1,0 +1,38 @@
+name: SLMN Deploy
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Tulis env
+        env:
+          APP_ENV: ${{ vars.APP_ENV }}
+        run: printf '%s\n' "$APP_ENV" > .env.production.local
+      - name: Install
+        run: |
+          if [ -f pnpm-lock.yaml ]; then npx -y pnpm install --frozen-lockfile
+          elif [ -f yarn.lock ]; then yarn install --frozen-lockfile
+          elif [ -f package-lock.json ]; then npm ci
+          else npm install; fi
+      - name: Build
+        env:
+          CI: 'false'
+        run: npm run build
+      - name: Kumpulkan hasil
+        run: |
+          for d in out dist build; do
+            if [ -f "$d/index.html" ]; then mv "$d" _site; exit 0; fi
+          done
+          echo "Tidak ada out/, dist/, atau build/ berisi index.html"; exit 1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: _site
+          retention-days: 1
